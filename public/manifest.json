@@ -4,8 +4,8 @@
   "description": "AI-powered healthy meat seasoning recipes",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#fdf6ee",
-  "theme_color": "#c8440c",
+  "background_color": "#ffffff",
+  "theme_color": "#12503f",
   "orientation": "portrait-primary",
   "icons": [
     {
@@ -19,13 +19,6 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
-    }
-  ],
-  "screenshots": [
-    {
-      "src": "/screenshot.png",
-      "sizes": "1280x720",
-      "type": "image/png"
     }
   ],
   "categories": ["food", "health", "lifestyle"]

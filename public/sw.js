@@ -1,4 +1,4 @@
-const CACHE_NAME = 'spicesight-v3';
+const CACHE_NAME = 'spicesight-v4';
 
 // Install — activate immediately, don't pre-cache HTML
 self.addEventListener('install', event => {
