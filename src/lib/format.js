@@ -70,7 +70,7 @@ const HEAT = {
 };
 // "Lamb on the grill with cumin and paprika, for two."
 export function sentence({ meats, method, spices, servings, surprise, veggies = [], veggieStyle }) {
-  if (!spices.length && !meats.length) return "Your tin is empty. Start with the spices you can see from here.";
+  if (!spices.length && !meats.length) return "Nothing picked yet. Start with the spices you have.";
   const names = spices.length > 6 ? `${spices.length} spices` : listOf(spices.map((s) => s.toLowerCase()));
   const lead = meats.length ? listOf(meats.map((m, i) => (i ? m.toLowerCase() : m))) : surprise ? "Our choice of meat" : "Something";
   const heat = surprise ? "" : ` ${HEAT[method] || (method ? `cooked ${method.toLowerCase()}` : "")}`;

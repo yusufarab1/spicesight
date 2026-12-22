@@ -408,8 +408,6 @@ a { color: inherit; }
 }
 @media (min-width: 960px) {
   :root { --bar: 72px; --split: clamp(440px, 47vw, 760px); --pad: 48px; }
-  .bar.two { background: linear-gradient(90deg, var(--counter) var(--split), var(--bg) var(--split)); }
-  .bar.two .bar-in > :not(.wordmark) { color: var(--ink); }
   .bar-in { gap: 8px; padding-right: 40px; }
   .split { display: grid; grid-template-columns: var(--split) minmax(0, 1fr); grid-template-rows: auto 1fr; min-height: calc(100dvh - var(--bar)); }
   .split > .title { grid-area: 1 / 2; background: none; color: var(--ink); padding: 28px 64px 0; }
@@ -418,8 +416,6 @@ a { color: inherit; }
   .split > .side { grid-area: 2 / 2; padding: 0 64px 96px; max-width: 860px; }
   .counter-in { position: sticky; top: var(--bar); height: calc(100dvh - var(--bar)); overflow: auto; padding: 8px 48px 40px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; scrollbar-width: thin; }
   .counter .tin { flex: none; width: min(100%, calc(100dvh - var(--bar) - 232px), 600px); margin: auto; }
-  .create .go { position: static; padding: 0; background: none; }
-  .create .go .said { font-size: 1.4375rem; margin-bottom: 18px; -webkit-line-clamp: 3; min-height: 2.6em; }
   .facts dt, .facts dd small { color: var(--muted); }
   .recipe .counter h2 { margin-top: 0; }
   .word { font-size: 2.0625rem; min-height: 52px; }
@@ -637,8 +633,6 @@ a { color: inherit; }
 .stepper output { padding-top: 0; }
 @media (max-width: 599px) {
   .create .title { padding-bottom: 12px; }
-  .create .counter { padding-bottom: 22px; }
-  .create .counter .tin { width: min(224px, 31dvh); }
   .create .side .block:first-child { padding-top: 24px; }
   .create .note + .block { padding-top: 24px; }
   .shelf { grid-template-columns: repeat(4, 1fr); }
@@ -658,7 +652,7 @@ a { color: inherit; }
 .jar { min-width: 0; overflow-wrap: anywhere; }
 @media (max-width: 599px) { .shelf { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 @media (max-width: 379px) { .shelf { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-@media (min-width: 960px) { .word { font-size: 1.4375rem; min-height: 48px; } .bar-in { padding-right: 37px; } .bar.two .bar-in { padding-right: 53px; } }
+@media (min-width: 960px) { .word { font-size: 1.4375rem; min-height: 48px; } .bar-in { padding-right: 37px; } }
 
 /* Motion: the loading bowl, the recipe reveal and the first welcome.
    Everything rests in its final state, so nothing depends on the animation. */
@@ -715,21 +709,8 @@ a { color: inherit; }
 .create .go .go-row .btn { padding-inline: 12px; font-size: 1.125rem; gap: 6px; }
 .create .go .go-row .primary { flex: 1.25; }
 .create .go .next { flex: 1; color: var(--on); box-shadow: inset 0 0 0 2px var(--on-soft); white-space: nowrap; }
-.stepbar { display: none; }
 @media (max-width: 379px) { .create .go .go-row .btn { font-size: 1rem; padding-inline: 8px; } }
-@media (min-width: 960px) {
-  .create .go .next { display: none; }
-  .create .side { padding-bottom: 0; }
-  .create .formfoot { padding-bottom: 32px; }
-  .stepbar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 40px -64px 0; padding: 14px 64px; background: var(--bg); border-top: 1px solid var(--line); }
-  .stepbar ol { display: flex; flex-wrap: wrap; gap: 0 4px; margin-left: -10px; }
-  .stepbar li button { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 10px; border-radius: var(--r); font-weight: 600; color: var(--muted); }
-  .stepbar li button[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
-  .stepbar .btn { flex: none; min-height: 52px; font-size: 1.125rem; }
-  .stepbar .next { background: var(--counter); color: var(--on); box-shadow: inset 0 0 0 2px var(--on-line); }
-}
-@media (hover: hover) { .stepbar li button:hover { color: var(--ink); } .stepbar .next:hover:not(:disabled) { background: #1c6a55; } .create .go .next:hover:not(:disabled) { background: rgb(255 255 255 / .12); } }
-@media (forced-colors: active) { .stepbar .next { outline: 1px solid; } }
+@media (hover: hover) { .steplinks button:hover { text-decoration: underline; } .create .go .next:hover:not(:disabled) { background: rgb(255 255 255 / .12); } }
 .credit { padding: 10px 12px 6px; border-top: 1px solid var(--line); margin-top: 4px; font-size: .875rem; color: var(--muted); }
 .credit a { display: inline-block; padding-block: 4px; }
 /* Recipe page: one column, no plate */
@@ -747,7 +728,7 @@ a { color: inherit; }
   .recipe .mix-name small { color: var(--muted); }
   .recipe .health { margin-inline: 0; padding: 36px 40px 32px; border-radius: 14px; }
   .recipe .dock { left: 0; padding-inline: max(64px, calc(50% - 400px)); }
-  main:has(.recipe) ~ .toasts { left: 0; }
+  main ~ .toasts { left: 0; }
 }
 /* Recipe page sizes: details up, blend down, Method up */
 .recipe .counter h2 { font-size: 1.375rem; }
@@ -815,4 +796,26 @@ a { color: inherit; }
 @keyframes chef-bubble{0%{opacity:0;transform:scale(.2)}25%{opacity:1}80%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(1.35)}}
 @keyframes chef-flame{from{transform:scale(1,.85)}to{transform:scale(.96,1.1)}}
 @keyframes chef-steam{0%{opacity:0;transform:translateY(20px)}35%{opacity:.65}100%{opacity:0;transform:translateY(-50px)}}
+/* New recipe: one column, no plate, one bar at the bottom */
+.steplinks { display: none; }
+@media (min-width: 960px) {
+  .split.create { display: block; max-width: 928px; margin-inline: auto; padding: 0 64px; }
+  .create > :is(.title, .side) { padding: 0; max-width: none; }
+  .create > .title { padding-top: 12px; }
+  .create .title h1 { max-width: none; }
+  .create .shelf { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+  .create > .side { padding-bottom: 170px; }
+  .create .go { padding: 14px max(64px, calc(50% - 400px)) 16px; background: var(--bg); color: var(--ink); border-top: 1px solid var(--line); }
+  .create .go .said { font-size: 1.125rem; margin-bottom: 8px; -webkit-line-clamp: 1; }
+  .create .go .error { color: var(--danger); }
+  .create .go-row { align-items: center; }
+  .create .go .go-row .btn { flex: none; width: auto; min-height: 52px; padding-inline: 22px; }
+  .create .go .go-row .primary { min-width: 180px; }
+  .create .go .next { color: var(--ink); box-shadow: inset 0 0 0 2px var(--edge); }
+  .create .go :focus-visible { outline-color: var(--ink); }
+  .steplinks { display: block; margin-right: auto; }
+  .steplinks ol { display: flex; margin-left: -8px; }
+  .steplinks button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; border-radius: var(--r); font-weight: 600; color: var(--muted); }
+  .steplinks button[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

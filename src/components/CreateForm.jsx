@@ -1,7 +1,6 @@
 import { useState } from "react";
 import Icon from "./Icon.jsx";
 import Picker from "./Picker.jsx";
-import Tin from "./Tin.jsx";
 import AmountField from "./AmountField.jsx";
 import {
   ALL_SPICES, DIETS, FLAVOR_PROFILES, MEATS, METHODS, MORE_MEATS, MORE_VEGGIES, QUICK_SPICES, QUICK_VEGGIES,
@@ -47,28 +46,10 @@ export default function CreateForm({ form, set, onGenerate, onReset, errors, fai
   return (
     <form className="split create" noValidate onSubmit={(e) => { e.preventDefault(); onGenerate(); }}>
       <div className="title">
-        <h1 tabIndex={-1}>Fill the tin with what you’ve got.</h1>
+        <h1 tabIndex={-1}>What spices have you got?</h1>
         <div className="modes" role="group" aria-label="Who picks the meat">
           <button type="button" aria-pressed={!surprise} onClick={() => set({ surprise: false })}>I’ll pick the meat</button>
           <button type="button" aria-pressed={surprise} onClick={() => set({ surprise: true })}>Surprise me</button>
-        </div>
-      </div>
-
-      <div className="counter">
-        <div className="counter-in">
-          <Tin spices={spices} onTake={(s) => set({ spices: spices.filter((x) => x !== s) })} />
-          <div className="go">
-            <p className="said" aria-live="polite">{said}</p>
-            {failure && <p className="error" role="alert"><Icon name="circle-alert" size={18} />{failure}</p>}
-            <div className="go-row">
-              {next && (
-                <button key="next" type="button" className="btn big next" onClick={() => jump(here + 1)}>
-                  Next: {next.label}<Icon name="chevron-down" />
-                </button>
-              )}
-              <button key="write" type="submit" className="btn primary big">{write}</button>
-            </div>
-          </div>
         </div>
       </div>
 
@@ -146,7 +127,7 @@ export default function CreateForm({ form, set, onGenerate, onReset, errors, fai
                 </label>
               ))}
             </div>
-            <p className="hint" aria-live="polite">{flavorItem ? `${flavorItem.desc}.` : "The spices in your tin lead the way."}</p>
+            <p className="hint" aria-live="polite">{flavorItem ? `${flavorItem.desc}.` : "Your spices lead the way."}</p>
           </Fold>
           <Fold title="Diet" isSet={diets.length > 0} value={diets.join(", ") || "No restrictions"}>
             <div className="words" role="group" aria-label="Diet">
@@ -167,25 +148,34 @@ export default function CreateForm({ form, set, onGenerate, onReset, errors, fai
 
         {(touched || install) ? (
           <div className="formfoot">
-            {touched ? <button type="button" className="textbtn" onClick={onReset}><Icon name="rotate-ccw" size={18} />Empty the tin and start over</button> : null}
+            {touched ? <button type="button" className="textbtn" onClick={onReset}><Icon name="rotate-ccw" size={18} />Clear everything and start over</button> : null}
             {install && <button type="button" className="textbtn" onClick={install}><Icon name="download" size={18} />Install the app</button>}
           </div>
         ) : null}
+      </div>
 
-        <nav className="stepbar" aria-label="Parts of the form">
-          <ol>
-            {parts.map((s, i) => (
-              <li key={s.id}>
-                <button type="button" aria-current={i === here ? "step" : undefined} onClick={() => jump(i)}>
-                  {s.done && (i < here || i < 2) && <Icon name="check" size={16} />}{s.label}
-                </button>
-              </li>
-            ))}
-          </ol>
-          {next
-            ? <button key="next" type="button" className="btn big next" onClick={() => jump(here + 1)}>Next: {next.label}<Icon name="chevron-down" /></button>
-            : <button key="write" type="submit" className="btn primary big">{write}</button>}
-        </nav>
+      <div className="go">
+        <p className="said" aria-live="polite">{said}</p>
+        {failure && <p className="error" role="alert"><Icon name="circle-alert" size={18} />{failure}</p>}
+        <div className="go-row">
+          <nav className="steplinks" aria-label="Parts of the form">
+            <ol>
+              {parts.map((s, i) => (
+                <li key={s.id}>
+                  <button type="button" aria-current={i === here ? "step" : undefined} onClick={() => jump(i)}>
+                    {s.done && (i < here || i < 2) && <Icon name="check" size={16} />}{s.label}
+                  </button>
+                </li>
+              ))}
+            </ol>
+          </nav>
+          {next && (
+            <button key="next" type="button" className="btn big next" onClick={() => jump(here + 1)}>
+              Next: {next.label}<Icon name="chevron-down" />
+            </button>
+          )}
+          <button key="write" type="submit" className="btn primary big">{write}</button>
+        </div>
       </div>
     </form>
   );

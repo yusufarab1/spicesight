@@ -239,7 +239,7 @@ export default function SpiceSight() {
     <>
       {!cooking && <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector("#main h1")?.focus(); }}>Skip to content</a>}
       {!cooking && !welcoming && (
-        <Header split={name === "create" && !writing} plain={!writing && (name === "recipe" || name === "saved")} tab={name === "library" || name === "saved" ? "library" : "create"} go={leave} count={library.recipes.length}
+        <Header plain={!writing && name !== "library"} tab={name === "library" || name === "saved" ? "library" : "create"} go={leave} count={library.recipes.length}
           timers={timers} user={account.user} dark={dark} setDark={changeTheme} sound={sound} setSound={setSound}
           onSignIn={() => setDialog("signin")} onSignOut={account.signOut} onDelete={() => setDialog("delete")} />
       )}

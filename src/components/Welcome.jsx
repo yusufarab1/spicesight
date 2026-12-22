@@ -13,7 +13,7 @@ export default function Welcome({ onStart, onSignIn, signedIn }) {
         <h1 tabIndex={-1}><Rise text="Dinner starts in your spice drawer." from={500} /></h1>
         <p className="late">Tap the spices you own. You’ll get a recipe built around them, with a timer for every step that needs one.</p>
         <div className="late welcome-go">
-          <button type="button" className="btn primary big" onClick={onStart}>Fill my tin</button>
+          <button type="button" className="btn primary big" onClick={onStart}>Pick my spices</button>
           {!signedIn && <button type="button" className="textbtn" onClick={onSignIn}>I already have an account</button>}
         </div>
       </div>

@@ -30,7 +30,7 @@ export default function Library({ recipes, signedIn, onOpen, onMadeIt, onCreate,
           <div>
             <h2>No tins on the counter yet</h2>
             <p>Save a recipe you like and its spices will sit here, ready for next time.</p>
-            <button type="button" className="btn primary big" onClick={onCreate}>Fill your first tin</button>
+            <button type="button" className="btn primary big" onClick={onCreate}>Make your first recipe</button>
           </div>
         </div>
       )}

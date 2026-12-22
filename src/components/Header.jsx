@@ -75,12 +75,12 @@ function Switch({ icon, label, on, onChange }) {
   );
 }
 
-export default function Header({ split, plain, tab, go, count, timers, user, dark, setDark, sound, setSound, onSignIn, onSignOut, onDelete }) {
+export default function Header({ plain, tab, go, count, timers, user, dark, setDark, sound, setSound, onSignIn, onSignOut, onDelete }) {
   const next = timers.timers.filter((t) => t.running).sort((a, b) => a.left - b.left)[0];
   const name = user?.user_metadata?.full_name || user?.user_metadata?.name || user?.email;
   const tabs = [["create", "New recipe", ""], ["library", "My recipes", count ? ` ${count}` : ""]];
   return (
-    <header className={split ? "bar two" : plain ? "bar onpage" : "bar"}>
+    <header className={plain ? "bar onpage" : "bar"}>
       <div className="bar-in">
         <button type="button" className="wordmark" translate="no" onClick={() => go("create")} aria-label="SpiceSight, new recipe">SpiceSight</button>
         <nav aria-label="Main">
