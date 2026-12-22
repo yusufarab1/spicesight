@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import Icon from "./Icon.jsx";
-import Tin, { Bowl } from "./Tin.jsx";
+import { Bowl } from "./Tin.jsx";
 import Rise from "./Rise.jsx";
 import Steps, { SpiceDots } from "./Steps.jsx";
 import { listOf, niceAmount, people, scoreWord } from "../lib/format.js";
@@ -34,23 +34,18 @@ export default function RecipeView({ recipe: r, timers, actions, back, fresh = f
         </dl>
       </div>
 
-      <div className="counter">
-        <div className="counter-in" tabIndex={0} role="group" aria-label="Spice blend">
-          <Tin fit spices={mix.map((s) => s.spice)} />
-          <section aria-labelledby="h-mix">
-            <h2 id="h-mix">The blend</h2>
-            <ul className="mix">
-              {mix.map((s, i) => (
-                <li key={i} style={{ "--i": i }}>
-                  <Bowl spice={s.spice} />
-                  <span className="mix-name"><b>{s.spice}</b><small>{s.role}</small></span>
-                  <span className="mix-amt">{niceAmount(s.amount)}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        </div>
-      </div>
+      <section className="counter" aria-labelledby="h-mix">
+        <h2 id="h-mix">The blend</h2>
+        <ul className="mix">
+          {mix.map((s, i) => (
+            <li key={i} style={{ "--i": i }}>
+              <Bowl spice={s.spice} />
+              <span className="mix-name"><b>{s.spice}</b><small>{s.role}</small></span>
+              <span className="mix-amt">{niceAmount(s.amount)}</span>
+            </li>
+          ))}
+        </ul>
+      </section>
 
       <div className="side">
         {r.ai_reasoning && (

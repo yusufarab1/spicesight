@@ -42,7 +42,7 @@ export default function CreateForm({ form, set, onGenerate, onReset, errors, fai
   ];
   const [here, jump] = useSections(parts.map((s) => s.id));
   const next = parts[here + 1];
-  const write = surprise ? "Surprise me with a recipe" : "Write this recipe";
+  const write = surprise ? "Surprise me with a recipe" : "Season it";
 
   return (
     <form className="split create" noValidate onSubmit={(e) => { e.preventDefault(); onGenerate(); }}>

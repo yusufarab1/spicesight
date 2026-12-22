@@ -239,7 +239,7 @@ export default function SpiceSight() {
     <>
       {!cooking && <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector("#main h1")?.focus(); }}>Skip to content</a>}
       {!cooking && !welcoming && (
-        <Header split={!(name === "library")} tab={name === "library" || name === "saved" ? "library" : "create"} go={leave} count={library.recipes.length}
+        <Header split={name === "create" || !!writing} plain={!writing && (name === "recipe" || name === "saved")} tab={name === "library" || name === "saved" ? "library" : "create"} go={leave} count={library.recipes.length}
           timers={timers} user={account.user} dark={dark} setDark={changeTheme} sound={sound} setSound={setSound}
           onSignIn={() => setDialog("signin")} onSignOut={account.signOut} onDelete={() => setDialog("delete")} />
       )}
@@ -256,7 +256,7 @@ export default function SpiceSight() {
           {!writing && name === "recipe" && (
             <RecipeView key={recipe.key} fresh recipe={recipe} timers={timers} back={{ label: "Change ingredients", go: () => window.history.back() }}
               actions={{
-                tools: <>{shopTool}{shareTool}<button type="button" className="btn" onClick={generate}><Icon name="rotate-ccw" />Write another version</button></>,
+                tools: <>{shopTool}{shareTool}<button type="button" className="btn" onClick={generate}><Icon name="rotate-ccw" />Try another version</button></>,
                 dock: <>{cookButton}<button type="button" className="btn big" onClick={save} disabled={savedKey === recipe.key}>
                   <Icon name={savedKey === recipe.key ? "check" : "bookmark"} />{savedKey === recipe.key ? "Saved" : "Save"}</button></>,
               }} />
