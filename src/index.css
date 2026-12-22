@@ -162,7 +162,6 @@ a { color: inherit; }
 .jar { display: flex; flex-direction: column; align-items: center; gap: 8px; border-radius: var(--r); font-size: 1rem; font-weight: 550; line-height: 1.12; text-align: center; }
 .jar .bowl { width: 70px; }
 .jar .bowl .icon { color: #0e2a22; stroke-width: 3; }
-.jar[aria-pressed="true"] { font-weight: 750; }
 
 /* Fields */
 .label { display: block; font-weight: 600; margin-bottom: 6px; }
@@ -818,4 +817,7 @@ a { color: inherit; }
   .steplinks button { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; padding: 0 8px; border-radius: var(--r); font-weight: 600; color: var(--muted); }
   .steplinks button[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
 }
+/* Android app: each choice is its own layer, so a tap redraws that bowl and not the page */
+:root[data-native] .jar { will-change: transform; }
+
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

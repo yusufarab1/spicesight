@@ -1,3 +1,5 @@
+import { IS_NATIVE } from "./client.js";
+
 export function playTimerChime() {
   try {
     const ctx = new (window.AudioContext||window.webkitAudioContext)();
@@ -64,15 +66,47 @@ export function startAlarmRing(onEnd) {
 }
 
 
-// Looping music while a recipe is being written (file-based, reliable on iOS)
-let loop = null;
-export function startLoop() {
+// Looping music while a recipe is being written.
+const TRACK = "/writing-music.mp3";
+let loop = null; // web: an <audio> element (reliable on iOS)
+
+// Android app: play from memory with a large buffer, so the sound keeps going
+// smoothly even when the phone is busy drawing, and the loop has no gap.
+let ctx = null, song = null, source = null, wanted = false;
+const loadSong = () => (song ||= fetch(TRACK).then((r) => r.arrayBuffer())
+  .then((data) => new OfflineAudioContext(2, 1, 44100).decodeAudioData(data))
+  .catch((err) => { song = null; throw err; }));
+if (IS_NATIVE) setTimeout(() => loadSong().catch(() => {}), 2500);
+
+function startElement() {
+  if (!loop) { loop = new Audio(TRACK); loop.loop = true; loop.volume = 0.75; }
+  loop.currentTime = 0;
+  loop.play().catch(() => {});
+}
+async function startBuffered() {
   try {
-    if (!loop) { loop = new Audio("/writing-music.mp3"); loop.loop = true; loop.volume = 0.75; }
-    loop.currentTime = 0;
-    loop.play().catch(() => {});
-  } catch { /* audio unavailable */ }
+    ctx ||= new AudioContext({ latencyHint: "playback" });
+    const ready = ctx.resume(); // must begin inside the tap
+    const buffer = await loadSong();
+    await ready;
+    if (!wanted || source) return;
+    const gain = ctx.createGain();
+    gain.gain.value = 0.75;
+    source = ctx.createBufferSource();
+    source.buffer = buffer;
+    source.loop = true;
+    source.connect(gain).connect(ctx.destination);
+    source.start();
+  } catch { if (wanted) startElement(); }
+}
+export function startLoop() {
+  wanted = true;
+  try { if (IS_NATIVE) startBuffered(); else startElement(); } catch { /* audio unavailable */ }
 }
 export function stopLoop() {
-  try { if (loop) { loop.pause(); loop.currentTime = 0; } } catch { /* nothing playing */ }
+  wanted = false;
+  try {
+    if (source) { source.stop(); source.disconnect(); source = null; ctx.suspend(); }
+    if (loop) { loop.pause(); loop.currentTime = 0; }
+  } catch { /* nothing playing */ }
 }
