@@ -1,8 +1,7 @@
 import { useState } from "react";
 import Icon from "./Icon.jsx";
 import { Bowl } from "./Tin.jsx";
-import { blendRgb } from "../lib/data.js";
-import { clock, stepSeconds, teaspoons } from "../lib/format.js";
+import { clock, stepSeconds } from "../lib/format.js";
 
 export function StepTimer({ id, label, secs, timers, large = false }) {
   const t = timers.get(id);
@@ -40,11 +39,6 @@ function spicesIn(text, mix) {
 
 export function SpiceDots({ text, mix = [] }) {
   const used = spicesIn(text, mix);
-  if (!used.length && mix.length && /\b(spice (mix|blend|rub|mixture)|seasoning|the rub)\b/i.test(text)) {
-    const amounts = mix.map((s) => teaspoons(s.amount) || 1), total = amounts.reduce((a, b) => a + b, 0);
-    const rgb = blendRgb(mix.map((s, i) => ({ name: s.spice, share: amounts[i] / total })));
-    return <span className="dots" aria-hidden="true"><Bowl color={`rgb(${rgb.join(" ")})`} /></span>;
-  }
   return used.length > 0 && (
     <span className="dots" aria-hidden="true">{used.slice(0, 8).map((s, i) => <Bowl key={i} spice={s.spice} />)}</span>
   );

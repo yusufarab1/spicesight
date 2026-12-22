@@ -755,4 +755,21 @@ a { color: inherit; }
   .recipe .dock { left: 0; padding-inline: max(64px, calc(50% - 400px)); }
   main:has(.recipe) ~ .toasts { left: 0; }
 }
+/* Recipe page sizes: details up, blend down, Method up */
+.recipe .counter h2 { font-size: 1.375rem; }
+.recipe #h-steps { font-size: 1.9375rem; }
+.recipe .block .tally { top: 44px; }
+.recipe .mix li { gap: 12px; padding: 7px 0; }
+.recipe .mix .bowl { width: 36px; }
+.recipe .mix-name b { font-size: 1.0625rem; }
+.recipe .mix-name small { font-size: .875rem; }
+.recipe .mix-amt { font-size: 1.1875rem; }
+.recipe .facts dt { font-size: 1.125rem; }
+.recipe .facts dd { font-size: 1.6875rem; }
+@media (min-width: 600px) { .recipe .facts { gap: 14px 44px; } }
+@media (max-width: 599px) {
+  .recipe .facts { grid-template-columns: auto 1fr; gap: 14px 36px; }
+  .recipe .facts dt { font-size: 1.0625rem; }
+  .recipe .facts dd { font-size: 1.375rem; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
