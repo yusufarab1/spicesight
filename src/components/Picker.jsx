@@ -1,5 +1,6 @@
 import { useId, useMemo, useState } from "react";
 import Icon from "./Icon.jsx";
+import Plate from "./Plate.jsx";
 import { Bowl } from "./Tin.jsx";
 
 const same = (a, b) => a.toLowerCase() === b.toLowerCase();
@@ -7,6 +8,8 @@ const same = (a, b) => a.toLowerCase() === b.toLowerCase();
 // Type to find or add anything; tap the common ones. What you've picked stays
 // highlighted in place, so nothing jumps around while you choose.
 export default function Picker({ id, label, hint, error, placeholder, quick, more = [], value, onChange, shelf = false }) {
+  // shelf: "spice" or "meat" shows a picture of each choice; otherwise just words
+  const pic = (name, extra) => (shelf === "meat" ? <Plate meat={name}>{extra}</Plate> : <Bowl spice={name}>{extra}</Bowl>);
   const auto = useId();
   const inputId = id || auto;
   const [text, setText] = useState("");
@@ -85,7 +88,7 @@ export default function Picker({ id, label, hint, error, placeholder, quick, mor
         const on = has(c);
         return shelf ? (
           <button key={c} type="button" className="jar" aria-pressed={on} onClick={() => toggle(c)}>
-            <Bowl spice={c}>{on && <span className="picked"><Icon name="check" size={16} /></span>}</Bowl>
+            {pic(c, on && <span className="picked"><Icon name="check" size={16} /></span>)}
             <span>{c}</span>
           </button>
         ) : (
@@ -113,7 +116,7 @@ export default function Picker({ id, label, hint, error, placeholder, quick, mor
           {showing && options.map((o, i) => (
             <li key={o.name + (o.isNew ? "+" : "")} id={`${inputId}-opt-${i}`} role="option" aria-selected={i === active}
               onPointerDown={(e) => e.preventDefault()} onClick={() => add([o.name])}>
-              {shelf && !o.isNew && <Bowl spice={o.name} />}
+              {shelf && !o.isNew && pic(o.name)}
               <span>{o.isNew ? <>Add “{o.name}”</> : o.name}</span>
               {has(o.name) && <span className="opt-note">Added</span>}
             </li>

@@ -668,7 +668,8 @@ a { color: inherit; }
 /* Motion: the loading bowl, the recipe reveal and the first welcome.
    Everything rests in its final state, so nothing depends on the animation. */
 :root { --settle: cubic-bezier(.22, 1, .36, 1); }
-.pour { width: min(100%, 340px); margin-inline: auto; position: relative; background: url("./assets/art/bowl.webp") center/100% no-repeat; }
+.pour, .pour-still { width: min(100%, 340px); margin-inline: auto; position: relative; }
+.pour { background: url("./assets/art/bowl.webp") center/106% no-repeat; }
 .pour::before { display: none; }
 .rise { display: inline-block; animation: rise-word .7s var(--settle) backwards; }
 @keyframes rise-word { from { opacity: 0; transform: translateY(.45em); } }
@@ -696,7 +697,7 @@ a { color: inherit; }
 .welcome-go .btn { width: 100%; }
 .welcome-go .textbtn { color: var(--on); }
 @media (min-width: 960px) {
-  .counter .pour { width: min(100%, calc(100dvh - var(--bar) - 120px), 580px); margin: auto; }
+  .counter :is(.pour, .pour-still) { width: min(100%, calc(100dvh - var(--bar) - 120px), 580px); margin: auto; }
   .welcome { display: grid; grid-template: auto 1fr / 1fr 1fr; column-gap: 64px; padding: 24px 72px 48px 48px; }
   .welcome .wordmark { grid-column: 1 / -1; }
   .welcome-tin { order: 2; }
@@ -714,4 +715,30 @@ a { color: inherit; }
   .welcome-text p { font-size: 1.0625rem; margin-top: 10px; }
   .welcome-go { margin-top: 16px; }
 }
+/* Meat plates and the Next button */
+.plate { background: none; }
+.plate img { position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 50%; }
+.create .side .block + .block > .shelf { margin-top: 0; }
+.create .folds { margin-top: 0; }
+.go-row { display: flex; gap: 8px; }
+.create .go .go-row .btn { padding-inline: 12px; font-size: 1.125rem; gap: 6px; }
+.create .go .go-row .primary { flex: 1.25; }
+.create .go .next { flex: 1; color: var(--on); box-shadow: inset 0 0 0 2px var(--on-soft); white-space: nowrap; }
+.stepbar { display: none; }
+@media (max-width: 379px) { .create .go .go-row .btn { font-size: 1rem; padding-inline: 8px; } }
+@media (min-width: 960px) {
+  .create .go .next { display: none; }
+  .create .side { padding-bottom: 0; }
+  .create .formfoot { padding-bottom: 32px; }
+  .stepbar { position: sticky; bottom: 0; z-index: 5; display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 40px -64px 0; padding: 14px 64px; background: var(--bg); border-top: 1px solid var(--line); }
+  .stepbar ol { display: flex; flex-wrap: wrap; gap: 0 4px; margin-left: -10px; }
+  .stepbar li button { display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 10px; border-radius: var(--r); font-weight: 600; color: var(--muted); }
+  .stepbar li button[aria-current] { color: var(--ink); text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 7px; }
+  .stepbar .btn { flex: none; min-height: 52px; font-size: 1.125rem; }
+  .stepbar .next { background: var(--counter); color: var(--on); box-shadow: inset 0 0 0 2px var(--on-line); }
+}
+@media (hover: hover) { .stepbar li button:hover { color: var(--ink); } .stepbar .next:hover:not(:disabled) { background: #1c6a55; } .create .go .next:hover:not(:disabled) { background: rgb(255 255 255 / .12); } }
+@media (forced-colors: active) { .stepbar .next { outline: 1px solid; } }
+.credit { padding: 10px 12px 6px; border-top: 1px solid var(--line); margin-top: 4px; font-size: .875rem; color: var(--muted); }
+.credit a { display: inline-block; padding-block: 4px; }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }

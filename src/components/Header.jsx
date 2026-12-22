@@ -113,6 +113,7 @@ export default function Header({ split, tab, go, count, timers, user, dark, setD
                 <button type="button" className="menurow danger" onClick={() => { close(); onDelete(); }}><Icon name="trash-2" />Delete my account</button>
               </>}
               <a className="menurow" href="/privacy.html" target="_blank" rel="noopener"><Icon name="external-link" />Privacy policy</a>
+              <p className="credit">Animal icons from <a href="https://game-icons.net" target="_blank" rel="noopener">game-icons.net</a>, <a href="https://creativecommons.org/licenses/by/3.0/" target="_blank" rel="noopener">CC BY 3.0</a>, recolored</p>
             </>
           )}
         </Popover>
