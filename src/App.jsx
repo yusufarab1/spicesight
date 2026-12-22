@@ -239,7 +239,7 @@ export default function SpiceSight() {
     <>
       {!cooking && <a className="skip" href="#main" onClick={(e) => { e.preventDefault(); document.querySelector("#main h1")?.focus(); }}>Skip to content</a>}
       {!cooking && !welcoming && (
-        <Header split={name === "create" || !!writing} plain={!writing && (name === "recipe" || name === "saved")} tab={name === "library" || name === "saved" ? "library" : "create"} go={leave} count={library.recipes.length}
+        <Header split={name === "create" && !writing} plain={!writing && (name === "recipe" || name === "saved")} tab={name === "library" || name === "saved" ? "library" : "create"} go={leave} count={library.recipes.length}
           timers={timers} user={account.user} dark={dark} setDark={changeTheme} sound={sound} setSound={setSound}
           onSignIn={() => setDialog("signin")} onSignOut={account.signOut} onDelete={() => setDialog("delete")} />
       )}
@@ -247,7 +247,7 @@ export default function SpiceSight() {
       {welcoming ? <Welcome onStart={dismissIntro} onSignIn={() => setDialog("signin")} signedIn={!!account.user} />
         : cooking ? <CookMode recipe={open} timers={timers} onClose={closeCook} /> : (
         <main id="main">
-          {writing && <Writing name={writing.name} pct={writing.pct} spices={form.spices} onCancel={cancel} />}
+          {writing && <Writing name={writing.name} pct={writing.pct} onCancel={cancel} />}
           {!writing && name === "create" && (
             <CreateForm key={round} form={form} set={change} errors={errors} failure={failure} onGenerate={generate}
               onReset={startOver}
