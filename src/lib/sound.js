@@ -68,7 +68,7 @@ export function startAlarmRing(onEnd) {
 let loop = null;
 export function startLoop() {
   try {
-    if (!loop) { loop = new Audio("/loading-loop.mp3"); loop.loop = true; loop.volume = 0.55; }
+    if (!loop) { loop = new Audio("/writing-music.mp3"); loop.loop = true; loop.volume = 0.75; }
     loop.currentTime = 0;
     loop.play().catch(() => {});
   } catch { /* audio unavailable */ }
